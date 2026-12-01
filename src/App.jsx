@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 
 const DATA_URL = 'https://raw.githubusercontent.com/DiegoCC14/AppMendozaSolYVino/main/data.json'
 const PAGE_SIZE = 12
+const IMAGE_RETRY_DELAYS = [1000, 2000, 4000]
 const TITLE_PREFIXES = ['Desarrollo Económico', 'Cultura', 'Deportes', 'Turismo', 'Diversidad', 'Gobierno', 'Destacada']
 const CATEGORY_ORDER = ['Turismo', 'Cultura', 'Deportes', 'Actualidad']
 
@@ -101,7 +102,14 @@ function SocialLinks({ footer = false }) {
 function Activity({ article }) {
   const [imageFailed, setImageFailed] = useState(false)
   const [imageVisible, setImageVisible] = useState(false)
+  const [imageRetrying, setImageRetrying] = useState(false)
+  const [imageRetryCount, setImageRetryCount] = useState(0)
   const imageWrapRef = useRef(null)
+  const imageRetryTimerRef = useRef(null)
+
+  useEffect(() => () => {
+    if (imageRetryTimerRef.current) window.clearTimeout(imageRetryTimerRef.current)
+  }, [])
 
   useEffect(() => {
     if (!article.image || imageVisible) return
@@ -125,13 +133,27 @@ function Activity({ article }) {
     return () => observer.disconnect()
   }, [article.image, imageVisible])
 
+  function retryImage() {
+    if (imageRetryCount >= IMAGE_RETRY_DELAYS.length) {
+      setImageFailed(true)
+      return
+    }
+
+    setImageRetrying(true)
+    imageRetryTimerRef.current = window.setTimeout(() => {
+      setImageRetryCount((count) => count + 1)
+      setImageRetrying(false)
+      imageRetryTimerRef.current = null
+    }, IMAGE_RETRY_DELAYS[imageRetryCount])
+  }
+
   return (
     <article className="activity">
       <div className="activity-image-wrap" ref={imageWrapRef}>
-        {article.image && imageVisible && !imageFailed ? <img className="activity-image" src={article.image} alt={article.imageAlt} loading="lazy" decoding="async" onError={() => setImageFailed(true)} /> : (
-          <div className="activity-image-placeholder" aria-label={imageFailed || !article.image ? 'Imagen no disponible' : 'Imagen pendiente de carga'}>
+        {article.image && imageVisible && !imageFailed && !imageRetrying ? <img key={`${article.id}-${imageRetryCount}`} className="activity-image" src={article.image} alt={article.imageAlt} loading="lazy" decoding="async" onError={retryImage} /> : (
+          <div className="activity-image-placeholder" aria-label={imageFailed || !article.image ? 'Imagen no disponible' : imageRetrying ? 'Reintentando cargar imagen' : 'Imagen pendiente de carga'}>
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" /><circle cx="8.5" cy="9" r="1.5" /><path d="m21 15-5-5L5 20" /></svg>
-            <span>{imageFailed || !article.image ? 'Imagen no disponible' : 'Cargando imagen…'}</span>
+            <span>{imageFailed || !article.image ? 'Imagen no disponible' : imageRetrying ? `Reintentando imagen (${imageRetryCount + 1}/${IMAGE_RETRY_DELAYS.length})…` : 'Cargando imagen…'}</span>
           </div>
         )}
       </div>
