@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-01T23:36:58Z",
+  "title": "Sistema de diseño: Mendoza Sol y Vino",
+  "extensions": {
+    "motion": [
+      {
+        "name": "state-transition",
+        "value": "0.18s ease",
+        "purpose": "Cambios breves de color en controles y titulares."
+      },
+      {
+        "name": "image-hover",
+        "value": "0.5s cubic-bezier(0.2, 0.7, 0.2, 1)",
+        "purpose": "Ampliación sutil de la imagen al pasar el cursor por una noticia."
+      }
+    ],
+    "breakpoints": [
+      { "name": "mobile-compact", "value": "480px" },
+      { "name": "tablet", "value": "700px" },
+      { "name": "desktop-wide", "value": "1100px" }
+    ]
+  },
+  "components": [],
+  "narrative": {
+    "northStar": "Crónica nocturna de Mendoza",
+    "overview": "La interfaz combina una presentación editorial con una paleta oscura y discreta. Newsreader da personalidad a titulares y nombres de marca; Plus Jakarta Sans mantiene legibles los controles, metadatos y descripciones. El contenido periodístico y sus imágenes son el foco visual.",
+    "keyCharacteristics": [
+      "Fondo carbón y superficies de tonos cercanos",
+      "Titulares serif con texto funcional sans-serif",
+      "Controles compactos y diseño adaptable"
+    ],
+    "rules": [],
+    "dos": [
+      "Usar Newsreader para titulares y Plus Jakarta Sans para controles y texto funcional.",
+      "Mantener la paleta oscura y los puntos de quiebre existentes."
+    ],
+    "donts": [
+      "No reemplazar colores, familias tipográficas ni composición por otra identidad visual.",
+      "No ocultar indicadores de foco de teclado ni cargar todas las imágenes de inmediato."
+    ]
+  }
+}

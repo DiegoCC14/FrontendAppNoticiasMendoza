@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 
 const DATA_URL = 'https://raw.githubusercontent.com/DiegoCC14/AppMendozaSolYVino/main/data.json'
 const PAGE_SIZE = 12
@@ -100,14 +100,38 @@ function SocialLinks({ footer = false }) {
 
 function Activity({ article }) {
   const [imageFailed, setImageFailed] = useState(false)
+  const [imageVisible, setImageVisible] = useState(false)
+  const imageWrapRef = useRef(null)
+
+  useEffect(() => {
+    if (!article.image || imageVisible) return
+
+    const imageWrap = imageWrapRef.current
+    if (!imageWrap) return
+
+    if (!('IntersectionObserver' in window)) {
+      setImageVisible(true)
+      return
+    }
+
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        setImageVisible(true)
+        observer.disconnect()
+      }
+    }, { rootMargin: '250px 0px' })
+
+    observer.observe(imageWrap)
+    return () => observer.disconnect()
+  }, [article.image, imageVisible])
 
   return (
     <article className="activity">
-      <div className="activity-image-wrap">
-        {article.image && !imageFailed ? <img className="activity-image" src={article.image} alt={article.imageAlt} loading="lazy" onError={() => setImageFailed(true)} /> : (
-          <div className="activity-image-placeholder" aria-label="Imagen no disponible">
+      <div className="activity-image-wrap" ref={imageWrapRef}>
+        {article.image && imageVisible && !imageFailed ? <img className="activity-image" src={article.image} alt={article.imageAlt} loading="lazy" decoding="async" onError={() => setImageFailed(true)} /> : (
+          <div className="activity-image-placeholder" aria-label={imageFailed || !article.image ? 'Imagen no disponible' : 'Imagen pendiente de carga'}>
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" /><circle cx="8.5" cy="9" r="1.5" /><path d="m21 15-5-5L5 20" /></svg>
-            <span>Imagen no disponible</span>
+            <span>{imageFailed || !article.image ? 'Imagen no disponible' : 'Cargando imagen…'}</span>
           </div>
         )}
       </div>
@@ -141,7 +165,18 @@ function App() {
         if (!response.ok) throw new Error(`La fuente respondió con estado ${response.status}.`)
         const data = await response.json()
         if (!Array.isArray(data)) throw new Error('El formato de datos recibido no es una lista.')
-        setArticles(data.map(normalizeArticle))
+        const sortedData = data
+          .map((item, index) => ({ item, index, timestamp: Date.parse(item.fecha_creacion || '') }))
+          .sort((a, b) => {
+            const aHasDate = Number.isFinite(a.timestamp)
+            const bHasDate = Number.isFinite(b.timestamp)
+            if (aHasDate && bHasDate) return b.timestamp - a.timestamp || a.index - b.index
+            if (aHasDate) return -1
+            if (bHasDate) return 1
+            return a.index - b.index
+          })
+          .map(({ item }, index) => normalizeArticle(item, index))
+        setArticles(sortedData)
       } catch (error) {
         if (error.name === 'AbortError') return
         setLoadError('No pudimos cargar las noticias en este momento. Revisá tu conexión e intentá de nuevo.')
@@ -181,7 +216,11 @@ function App() {
   }
 
   function goToPage(nextPage) {
-    setPage(Math.min(Math.max(nextPage, 1), pageCount))
+    const targetPage = Math.min(Math.max(nextPage, 1), pageCount)
+    if (targetPage === page) return
+
+    setPage(targetPage)
+    window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
   return (
