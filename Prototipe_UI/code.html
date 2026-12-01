@@ -1,0 +1,256 @@
+<!DOCTYPE html><html lang="es"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport">
+<meta content="mobile_tab" name="shell-type">
+<title>Mendoza · Experiencias</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;family=Plus+Jakarta+Sans:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+    @layer base {
+      html, body {
+        width: 100vw;
+        margin: 0;
+        padding: 0;
+        background-color: #FCFBF9;
+      }
+      body {
+        overscroll-behavior: none;
+      }
+      .pb-safe {
+        padding-bottom: env(safe-area-inset-bottom, 16px);
+      }
+      .pt-safe {
+        padding-top: env(safe-area-inset-top, 0px);
+      }
+    }
+    ::-webkit-scrollbar {
+      display: none;
+    }
+    .line-clamp-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+  </style>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            canvas: "#FCFBF9",
+            surface: "#FFFFFF",
+            subtle: "#F5F4F0",
+            primary: "#1A1A1A",
+            secondary: "#666666",
+            accent: "#4A0E17",
+            border: "#EAE7E1",
+          },
+          fontFamily: {
+            serif: ["Newsreader", "serif"],
+            sans: ["Plus Jakarta Sans", "sans-serif"],
+          },
+        },
+      },
+    };
+  </script>
+</head>
+<body class="bg-canvas font-sans text-primary antialiased flex flex-col min-h-screen selection:bg-accent/10"><style id="dark-theme-override">body { background-color: #1a1c1e !important; color: #f3f4f6 !important; } header { background-color: rgba(26, 28, 30, 0.92) !important; border-color: rgba(255, 255, 255, 0.08) !important; } header span.font-serif, header h1, header h2, .font-serif { font-family: 'Newsreader', serif !important; } header span.text-primary, h1, h2 { color: #f3f4f6 !important; } header span.text-secondary, p.text-secondary, span.text-secondary { color: #9ca3af !important; } .border-border\/60, .border-border\/50, .border-border { border-color: rgba(255, 255, 255, 0.08) !important; } .bg-canvas { background-color: #1a1c1e !important; } .bg-subtle, .bg-subtle\/50 { background-color: #26292d !important; } .filter-chip.active { background-color: #374151 !important; color: #ffffff !important; border: 1px solid rgba(255, 255, 255, 0.15) !important; } .filter-chip:not(.active) { background-color: #26292d !important; color: #9ca3af !important; border: 1px solid transparent !important; } .filter-chip:not(.active):hover { color: #f3f4f6 !important; background-color: #2e3237 !important; } .activity-card { background: transparent !important; padding: 0 !important; border-radius: 0 !important; border: none !important; box-shadow: none !important; } .activity-card .text-secondary { color: #9ca3af !important; } .activity-card h2 { color: #f3f4f6 !important; } .activity-card h2:hover { color: #d1d5db !important; } .activity-card a { color: #e5e7eb !important; } .activity-card a:hover { color: #ffffff !important; } nav button, nav span { color: #9ca3af !important; } nav button.bg-primary { background-color: #374151 !important; color: #ffffff !important; border: 1px solid rgba(255, 255, 255, 0.2) !important; } nav button:not(.bg-primary):not([disabled]) { border-color: rgba(255, 255, 255, 0.1) !important; background-color: #26292d !important; color: #d1d5db !important; } nav button[disabled] { opacity: 0.35 !important; background-color: #202225 !important; } span.bg-accent { background-color: #9ca3af !important; } button[aria-label="Buscar"] { color: #9ca3af !important; } button[aria-label="Buscar"]:hover { background-color: #26292d !important; color: #f3f4f6 !important; } footer { border-color: rgba(255, 255, 255, 0.08) !important; } footer span { color: #9ca3af !important; }</style>
+<!-- Header minimalista superior -->
+<header class="fixed top-0 w-full z-40 bg-canvas/90 backdrop-blur-md pt-safe border-b border-border/60">
+<div class="h-16 px-6 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<img alt="Mendoza Sol y Vino Logo" class="h-7 w-auto object-contain opacity-90" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCEyHEmsX7587QTAjolYPPb5L0umF9Qt1GD5VMXJc_dKw4LUvaL-McnUZ5rAvGGmpTppcMwmwrq645qi2mgCZzWuS0l64VNV-he_T3j635tpxT_FzEhJR9CxygrlMM5DL3225LfjxNagwGyLAzZlX3ysVR3MwFLTWWnv9etW4T2y22sjFx06BWJtQcfInxH2UiEfQT4MNwh0iQTwqNi1yPH_Kwh7ItQ28jYaZAM3IM">
+<div class="flex flex-col">
+<span class="font-serif text-[19px] tracking-tight text-primary leading-none">Mendoza</span>
+<span class="text-[10px] uppercase tracking-widest text-secondary mt-0.5 font-medium">Sol y Vino</span>
+</div>
+</div>
+<div class="flex items-center gap-2"><div class="flex items-center gap-1.5 mr-1"><a aria-label="LinkedIn" class="w-7 h-7 flex items-center justify-center rounded-full bg-[#0A66C2]/10 border border-[#0A66C2]/30 text-[#0A66C2] hover:bg-[#0A66C2] hover:text-white transition-all" href="https://linkedin.com" rel="noopener noreferrer" target="_blank"><svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.2V10.9H6.46M7.83 6.2a1.64 1.64 0 0 0-1.66 1.64 1.65 1.65 0 0 0 1.66 1.66 1.64 1.64 0 0 0 1.64-1.66A1.63 1.63 0 0 0 7.83 6.2Z"></path></svg></a><a aria-label="Email" class="w-7 h-7 flex items-center justify-center rounded-full bg-[#EA4335]/10 border border-[#EA4335]/30 text-[#EA4335] hover:bg-[#EA4335] hover:text-white transition-all" href="mailto:diego.xmen123@gmail.com"><svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"></path></svg></a><a aria-label="GitHub" class="w-7 h-7 flex items-center justify-center rounded-full bg-[#24292F] border border-[#24292F]/40 text-white hover:bg-black transition-all" href="https://github.com/DiegoCC14" rel="noopener noreferrer" target="_blank"><svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2Z" fill-rule="evenodd"></path></svg></a></div>
+<button aria-label="Buscar" class="w-9 h-9 flex items-center justify-center rounded-full text-secondary hover:text-primary hover:bg-subtle transition-colors">
+<svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24">
+<circle cx="11" cy="11" r="8"></circle>
+<line x1="21" x2="16.65" y1="21" y2="16.65"></line>
+</svg>
+</button>
+</div>
+</div>
+</header>
+<!-- Contenedor Principal con márgenes amplios (px-6) y espaciado rítmico -->
+<main class="flex-1 w-full pt-20 flex flex-col pb-6">
+<!-- Hero / Título Editorial -->
+<section class="px-6 pt-8 pb-6 flex flex-col">
+<h1 class="font-serif text-[32px] leading-[1.15] text-primary tracking-tight font-normal">¿Qué vas a hacer hoy en Mendoza?</h1>
+<p class="font-sans text-[13px] text-secondary mt-2.5 leading-relaxed"><span class="block">Planes gratis, salidas y data clave en toda la provincia.</span><span class="block">Descubrí qué pinta hoy sin gastar un peso.</span></p><div class="flex items-center gap-1.5 mt-3"><span class="w-1.5 h-1.5 rounded-full bg-accent"></span><span class="text-[11px] tracking-tight text-secondary font-medium">Actualizado: 24 Feb 2025 · 18:30 hs</span></div>
+<!-- Input de búsqueda sutil y plano -->
+</section>
+<!-- Filtros lineales y discretos -->
+<section class="w-full pb-4">
+<div class="flex gap-2 overflow-x-auto px-6 scrollbar-none" id="filter-rail"><button class="filter-chip active text-[12px] font-medium tracking-tight px-3.5 py-1.5 rounded-full transition-colors whitespace-nowrap bg-primary text-white" data-filter="all">Todas</button><button class="filter-chip text-[12px] font-medium tracking-tight px-3.5 py-1.5 rounded-full transition-colors whitespace-nowrap bg-subtle text-secondary hover:text-primary" data-filter="bodegas montana cultura">Actividades</button><button class="filter-chip text-[12px] font-medium tracking-tight px-3.5 py-1.5 rounded-full transition-colors whitespace-nowrap bg-subtle text-secondary hover:text-primary" data-filter="garrafa-social">Garrafa Social</button></div>
+</section>
+<!-- Separador sutil -->
+<div class="mx-6 border-b border-border/60 mb-6"></div>
+<!-- Lista de experiencias sin ornamentos pesados -->
+<section class="px-6 flex flex-col gap-10">
+<!-- Card 1 -->
+<article class="activity-card group flex flex-col gap-3.5" data-category="bodegas atardeceres">
+<div class="relative w-full aspect-[16/10] overflow-hidden rounded-lg bg-subtle">
+<img alt="Sun-drenched vineyard in Luján de Cuyo Mendoza with rows of Malbec grapevines during golden hour sunset" class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-102" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBvVEerJ-_UCn_te9eXibU2NOSRsG8n3h5pimupqKsRnYSctNb2NA6_ywX8iN7hskyCtEi0Oy8PmVKw1FQv034NLsABrVqdecwHm0Cv9Z3jNZDVbdlLn-Dnd6Afq47LjVv_p5m8XdysaMZsiTj0G4B1QWJABz5sCjYZvGcrvJ4Cn5Jk78-Hx1RCkC9rIjBq03JtNJ2XKDvsqhtDMmev9nYKWNG7nGB8h-2-JfLA7Bk">
+</div>
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center justify-between text-[11px] text-secondary tracking-tight">
+<span>24 Feb · 18:30 h</span>
+<span class="uppercase tracking-wider">Luján de Cuyo</span>
+</div>
+<h2 class="font-serif text-[19px] text-primary leading-snug font-normal hover:text-accent transition-colors">
+            Atardecer en viñedos con cata de Malbec &amp; acústico
+          </h2>
+<p class="text-[13px] text-secondary leading-relaxed line-clamp-2">
+            Degustación guiada de tres cosechas de autor al atardecer, acompañada por selección de quesos regionales y música de cuerdas.
+          </p>
+<div class="pt-2 flex items-center justify-end mt-1"><a class="inline-flex items-center gap-1.5 text-[12px] font-medium text-accent hover:underline" href="#"><span>Ver nota completa</span><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24"><line x1="5" x2="19" y1="12" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a></div>
+</div>
+</article>
+<div class="border-b border-border/50"></div>
+<!-- Card 2 -->
+<article class="activity-card group flex flex-col gap-3.5" data-category="montana gastronomia">
+<div class="relative w-full aspect-[16/10] overflow-hidden rounded-lg bg-subtle">
+<img alt="Gaucho horseback riding through rugged Andean foothills near Potrerillos Mendoza Argentina" class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-102" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA1gn0M9D0Xx1J2VMbLEJ2CaWhaWKUcRzRRXdPH2T2dUgpghf5YtrlOHiW6ACOpBZG7LOocLYkGxzeJppNO9PAQ0Th5gW3O42-X6xtUc7JpMgG1yoozuMaoCImPLBSw1vJVtMwntEjeFx22sHD3XODdfd6dfGJAqazXazKHb6wy-GpQsSB6mxbfjm0_B-b2gZ06CdIJSatJmBqBE0ultqhOoXD4BY8q4RizduN_Bwc">
+</div>
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center justify-between text-[11px] text-secondary tracking-tight">
+<span>Domingos · 09:30 h</span>
+<span class="uppercase tracking-wider">Potrerillos</span>
+</div>
+<h2 class="font-serif text-[19px] text-primary leading-snug font-normal hover:text-accent transition-colors">
+            Cabalgata al pie de la Cordillera &amp; asado criollo
+          </h2>
+<p class="text-[13px] text-secondary leading-relaxed line-clamp-2">
+            Recorrido pausado a caballo por senderos montañosos y arroyos cordilleranos, culminando en un tradicional almuerzo a las brasas.
+          </p>
+<div class="pt-2 flex items-center justify-end mt-1"><a class="inline-flex items-center gap-1.5 text-[12px] font-medium text-accent hover:underline" href="#"><span>Ver nota completa</span><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24"><line x1="5" x2="19" y1="12" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a></div>
+</div>
+</article>
+<div class="border-b border-border/50"></div>
+<!-- Card 3 -->
+<article class="activity-card group flex flex-col gap-3.5" data-category="cultura bodegas">
+<div class="relative w-full aspect-[16/10] overflow-hidden rounded-lg bg-subtle">
+<img alt="Harvest celebration in Maipú Mendoza Argentina with folk dancers in traditional vibrant dresses celebrating grape harvest" class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-102" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDSY6DjB_3zIvZTj3uj-wyNvUMmawFPmrX3jSUMBh-GzXOGs6tgvAVB2dX9KdgWvnZT8Uj-Vc61sxXnCBkJFm2hw33YtRZGI0W8Xm90c-auXjSU67G5E1sbNeibaQgzKhqahA-FetVy8HmtmJnehncKLj4jgMNuYiZP3D1_Y0yHut-2sIlRvn4nvxT3mz8a50nMKZw0eCmQYJt793SS1OhXk-aDOlLzfNeR5sNfFvs">
+</div>
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center justify-between text-[11px] text-secondary tracking-tight">
+<span>Vie a Dom · 19:00 h</span>
+<span class="uppercase tracking-wider">Maipú</span>
+</div>
+<h2 class="font-serif text-[19px] text-primary leading-snug font-normal hover:text-accent transition-colors">
+            Cosecha nocturna y pisada de uva tradicional
+          </h2>
+<p class="text-[13px] text-secondary leading-relaxed line-clamp-2">
+            Ritual vendimial bajo el cielo estrellado: recolección guiada entre hileras, música en vivo y cata de añadas especiales.
+          </p>
+<div class="pt-2 flex items-center justify-end mt-1"><a class="inline-flex items-center gap-1.5 text-[12px] font-medium text-accent hover:underline" href="#"><span>Ver nota completa</span><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24"><line x1="5" x2="19" y1="12" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a></div>
+</div>
+</article>
+<div class="border-b border-border/50"></div>
+<!-- Card 4 -->
+<article class="activity-card group flex flex-col gap-3.5" data-category="montana">
+<div class="relative w-full aspect-[16/10] overflow-hidden rounded-lg bg-subtle">
+<img alt="Crystal thermal pools of Cacheuta overlooking the Mendoza River canyon" class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-102" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBjNuRInIVMq-jpJphg4ku69Au4ia_KE3gif9qHFOZPDHKQx-dxRS3zU-6kA9daovdT1sFS3HTKj_IxcBFxMrMPqMoeSbCij0p8hJqk9PLhkqbtOaN5Zl1A4NQ2jIPLjnwzbuYoX7Pz-9i62rzvR_COm0PU3_kUxPJf0FdmE_3CYPPXUHWrS2-wA6LC2-_f1I21WZHMHOJj-d1Ekka8bJb_najG54m5fZIwbgrEKjA">
+</div>
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center justify-between text-[11px] text-secondary tracking-tight">
+<span>Diario · 10:00 y 14:00 h</span>
+<span class="uppercase tracking-wider">Cacheuta</span>
+</div>
+<h2 class="font-serif text-[19px] text-primary leading-snug font-normal hover:text-accent transition-colors">
+            Rafting en río Mendoza y circuito termal
+          </h2>
+<p class="text-[13px] text-secondary leading-relaxed line-clamp-2">
+            Descenso por los rápidos del río cordillerano y jornada de inmersión en piletones de piedra natural con vista al cañón.
+          </p>
+<div class="pt-2 flex items-center justify-end mt-1"><a class="inline-flex items-center gap-1.5 text-[12px] font-medium text-accent hover:underline" href="#"><span>Ver nota completa</span><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24"><line x1="5" x2="19" y1="12" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a></div>
+</div>
+</article>
+</section><div class="px-6 pt-10 flex flex-col items-center gap-4"><nav aria-label="Paginación de actividades" class="flex items-center justify-center gap-1.5 w-full flex-wrap"><button aria-label="Página anterior" class="inline-flex items-center justify-center gap-1 h-10 px-3 rounded-full text-[12px] font-medium text-secondary/40 border border-border/50 bg-subtle/50 cursor-not-allowed leading-none transition-colors" disabled=""><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"></polyline></svg><span class="hidden xs:inline">Anterior</span></button><div class="flex items-center gap-1"><button aria-current="page" class="w-10 h-10 rounded-full bg-primary text-white text-[13px] font-medium flex items-center justify-center shadow-sm">1</button><button class="w-10 h-10 rounded-full text-secondary hover:text-primary hover:bg-subtle text-[13px] font-medium flex items-center justify-center transition-colors">2</button><button class="w-10 h-10 rounded-full text-secondary hover:text-primary hover:bg-subtle text-[13px] font-medium flex items-center justify-center transition-colors">3</button><span class="w-7 text-center text-secondary text-[13px] select-none">…</span><button class="w-10 h-10 rounded-full text-secondary hover:text-primary hover:bg-subtle text-[13px] font-medium flex items-center justify-center transition-colors">12</button></div><button aria-label="Página siguiente" class="inline-flex items-center justify-center gap-1 h-10 px-3 rounded-full text-[12px] font-medium text-primary border border-border hover:bg-subtle leading-none transition-colors"><span class="hidden xs:inline">Siguiente</span><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg></button></nav></div>
+<!-- Nota editorial / Consejo discreto -->
+<footer class="mt-12 pt-8 pb-10 border-t border-border/60 flex flex-col px-6"><div class="flex flex-col items-center gap-4 text-center"><div class="flex items-center gap-2"><a aria-label="LinkedIn" class="w-8 h-8 flex items-center justify-center rounded-full bg-[#0A66C2]/10 border border-[#0A66C2]/30 text-[#0A66C2] hover:bg-[#0A66C2] hover:text-white transition-all" href="https://linkedin.com" rel="noopener noreferrer" target="_blank"><svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.2V10.9H6.46M7.83 6.2a1.64 1.64 0 0 0-1.66 1.64 1.65 1.65 0 0 0 1.66 1.66 1.64 1.64 0 0 0 1.64-1.66A1.63 1.63 0 0 0 7.83 6.2Z"></path></svg></a><a aria-label="Email" class="w-8 h-8 flex items-center justify-center rounded-full bg-[#EA4335]/10 border border-[#EA4335]/30 text-[#EA4335] hover:bg-[#EA4335] hover:text-white transition-all" href="mailto:diego.xmen123@gmail.com"><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"></path></svg></a><a aria-label="GitHub" class="w-8 h-8 flex items-center justify-center rounded-full bg-[#24292F] border border-[#24292F]/40 text-white hover:bg-black transition-all" href="https://github.com/DiegoCC14" rel="noopener noreferrer" target="_blank"><svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2Z" fill-rule="evenodd"></path></svg></a></div><div class="flex items-center justify-between w-full text-[11px] text-secondary mt-1"><div class="flex items-center gap-1.5 flex-wrap"><span class="font-serif italic">Mendoza · Sol y Vino</span></div><span>© 2025</span></div></div></footer></main>
+<!-- Navegación inferior fija, depurada y limpia -->
+<script>
+    // Filtrado de chips minimalista
+    const chips = document.querySelectorAll('.filter-chip');
+    const cards = document.querySelectorAll('.activity-card');
+    const searchInput = document.getElementById('search-input');
+
+    chips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        chips.forEach(c => {
+          c.classList.remove('bg-primary', 'text-white');
+          c.classList.add('bg-subtle', 'text-secondary');
+        });
+        chip.classList.remove('bg-subtle', 'text-secondary');
+        chip.classList.add('bg-primary', 'text-white');
+
+        const filterVal = chip.getAttribute('data-filter');
+        cards.forEach(card => {
+          const cat = card.getAttribute('data-category') || '';
+          const separator = card.nextElementSibling;
+          if (filterVal === 'all' || cat.includes(filterVal)) {
+            card.style.display = 'flex';
+            if (separator && separator.classList.contains('border-b')) {
+              separator.style.display = 'block';
+            }
+          } else {
+            card.style.display = 'none';
+            if (separator && separator.classList.contains('border-b')) {
+              separator.style.display = 'none';
+            }
+          }
+        });
+      });
+    });
+
+    // Búsqueda en vivo
+    if (searchInput) {
+      searchInput.addEventListener('input', (e) => {
+        const query = e.target.value.toLowerCase().trim();
+        cards.forEach(card => {
+          const text = card.innerText.toLowerCase();
+          const separator = card.nextElementSibling;
+          if (text.includes(query)) {
+            card.style.display = 'flex';
+            if (separator && separator.classList.contains('border-b')) {
+              separator.style.display = 'block';
+            }
+          } else {
+            card.style.display = 'none';
+            if (separator && separator.classList.contains('border-b')) {
+              separator.style.display = 'none';
+            }
+          }
+        });
+      });
+    }
+
+    // Toggle favorito sobrio
+    function toggleFav(btn) {
+      const svg = btn.querySelector('svg');
+      const isFilled = svg.getAttribute('fill') === 'currentColor';
+      if (isFilled) {
+        svg.setAttribute('fill', 'none');
+        btn.classList.remove('text-accent');
+        btn.classList.add('text-primary');
+      } else {
+        svg.setAttribute('fill', 'currentColor');
+        btn.classList.remove('text-primary');
+        btn.classList.add('text-accent');
+      }
+    }
+  </script>
+
+
+
+
+</body></html>
