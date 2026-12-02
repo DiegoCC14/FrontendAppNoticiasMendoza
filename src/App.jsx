@@ -43,6 +43,12 @@ function formatDate(value) {
   return new Intl.DateTimeFormat('es-AR', { day: 'numeric', month: 'short' }).format(date).replace('.', '')
 }
 
+function formatActivityDate(value) {
+  if (typeof value !== 'string' || !value) return formatDate(value)
+  const dates = value.split('/')
+  return dates.map(formatDate).join(' – ')
+}
+
 function formatFullDate(value) {
   if (!value) return 'sin fecha'
   const date = new Date(`${value}T12:00:00`)
@@ -57,7 +63,8 @@ function normalizeArticle(item, index) {
   const fullTitle = withoutDate.replace(titlePattern, '').trim() || 'Noticia de Mendoza'
   const title = fullTitle.length > 105 ? `${fullTitle.slice(0, 102).trimEnd()}…` : fullTitle
   const content = repairEncoding(typeof item.contenido === 'string' ? item.contenido.trim() : '')
-  const description = content.split(/\n\s*\n/).find(Boolean)?.replace(/\s+/g, ' ') || 'Conocé más sobre esta noticia de Mendoza.'
+  const summary = repairEncoding(typeof item.resumen === 'string' ? item.resumen.trim() : '')
+  const description = summary.replace(/\s+/g, ' ') || 'Conocé más sobre esta noticia de Mendoza.'
   const publisher = getPublisher(item.link)
 
   return {
@@ -65,13 +72,13 @@ function normalizeArticle(item, index) {
     link: item.link || '',
     image: item.imagen || '',
     imageAlt: title,
-    date: formatDate(item.fecha_creacion),
+    date: formatActivityDate(item.fecha_actividad || item.fecha_creacion),
     fullDate: formatFullDate(item.fecha_creacion),
     publisher,
     category: getCategory(title, content),
     title,
     description,
-    searchableText: `${title} ${content} ${item.fecha_creacion || ''} ${publisher}`.toLocaleLowerCase('es'),
+    searchableText: `${title} ${summary} ${content} ${item.fecha_creacion || ''} ${publisher}`.toLocaleLowerCase('es'),
   }
 }
 
@@ -147,18 +154,20 @@ function Activity({ article }) {
     }, IMAGE_RETRY_DELAYS[imageRetryCount])
   }
 
+  const imageContent = article.image && imageVisible && !imageFailed && !imageRetrying ? <img key={`${article.id}-${imageRetryCount}`} className="activity-image" src={article.image} alt={article.imageAlt} loading="lazy" decoding="async" onError={retryImage} /> : (
+    <div className="activity-image-placeholder" aria-label={imageFailed || !article.image ? 'Imagen no disponible' : imageRetrying ? 'Reintentando cargar imagen' : 'Imagen pendiente de carga'}>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" /><circle cx="8.5" cy="9" r="1.5" /><path d="m21 15-5-5L5 20" /></svg>
+      <span>{imageFailed || !article.image ? 'Imagen no disponible' : imageRetrying ? `Reintentando imagen (${imageRetryCount + 1}/${IMAGE_RETRY_DELAYS.length})…` : 'Cargando imagen…'}</span>
+    </div>
+  )
+
   return (
     <article className="activity">
       <div className="activity-image-wrap" ref={imageWrapRef}>
-        {article.image && imageVisible && !imageFailed && !imageRetrying ? <img key={`${article.id}-${imageRetryCount}`} className="activity-image" src={article.image} alt={article.imageAlt} loading="lazy" decoding="async" onError={retryImage} /> : (
-          <div className="activity-image-placeholder" aria-label={imageFailed || !article.image ? 'Imagen no disponible' : imageRetrying ? 'Reintentando cargar imagen' : 'Imagen pendiente de carga'}>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" /><circle cx="8.5" cy="9" r="1.5" /><path d="m21 15-5-5L5 20" /></svg>
-            <span>{imageFailed || !article.image ? 'Imagen no disponible' : imageRetrying ? `Reintentando imagen (${imageRetryCount + 1}/${IMAGE_RETRY_DELAYS.length})…` : 'Cargando imagen…'}</span>
-          </div>
-        )}
+        {article.link ? <a className="activity-image-link" href={article.link} target="_blank" rel="noreferrer" aria-label={`Abrir nota: ${article.title}`}>{imageContent}</a> : imageContent}
       </div>
       <div className="activity-content">
-        <div className="activity-meta"><span>{article.date}</span><span>{article.publisher}</span></div>
+        <div className="activity-meta"><span>Actividad: {article.date}</span><span>{article.publisher}</span></div>
         <h2>{article.title}</h2>
         <p className="activity-description">{article.description}</p>
         <div className="activity-action"><a href={article.link || '#inicio'} target={article.link ? '_blank' : undefined} rel={article.link ? 'noreferrer' : undefined}>Ver nota completa <ArrowIcon /></a></div>
