@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 
-const DATA_URL = 'https://raw.githubusercontent.com/DiegoCC14/AppMendozaSolYVino/main/data.json'
+const DATA_URL = 'https://raw.githubusercontent.com/DiegoCC14/AppMendozaSolYVino/main/Backend/data.json'
 const PAGE_SIZE = 12
 const IMAGE_RETRY_DELAYS = [1000, 2000, 4000]
 const TITLE_PREFIXES = ['Desarrollo Económico', 'Cultura', 'Deportes', 'Turismo', 'Diversidad', 'Gobierno', 'Destacada']
